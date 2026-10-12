@@ -1,16 +1,15 @@
 ---
 title: Agosto
 month: 8
-species: # scientific name, e.g. Scorpaena mystes
-common_name: # e.g. Stone scorpionfish
-location: # e.g. Punta Leona, Costa Rica
-photo_date: # e.g. abril 2025
-image: # e.g. assets/img/calendar/08_agosto.jpg
-description: # one short line shown on the /calendar/ card
+species: Acanthemblemaria exilispinus
+location: Cuajiniquil, Guanacaste (Costa Rica)
+photo_date: Enero, 2026
+image: assets/img/calendar/august.jpg
+description: Agosto audaz
 ---
 
-{% comment %}
-Write about the species here: what it is, where you found it, what makes it interesting.
-     You can add more photos the same way as in the blog posts, e.g.
-     {% include figure.liquid path="assets/img/calendar/08_agosto-2.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
-{% endcomment %}
+# Macro
+
+Este pez alcanza hasta cinco centímetros de tamaño, es diminuto. Suele habitar huecos creados por otros organismos y generalmente vemos solo su cabeza asomarse. Es uno de mis objetos favoritos para fotografiar; son muy pequeños y se asoman constantemente. También, se caracterizan por su camaleónico movimiento de ojos. Una amiga me dijo que se conocen como "borrachitos" y asumo que es porque se ven muy locos moviendo los ojos. No me detengo en cada buceo a tomarles fotos, pero a veces ameritan la pausa. Hay muchas especies y siempre es emocionante encontrar una nueva. Esta es bastante común, no fue novedoso verla, pero sí me gustó mucho la foto que salió del encuentro. 
+
+¡Gracias a [Diving Center Cuajiniquil](https://www.instagram.com/diving_center_cuajiniquil/ por estos buceos!

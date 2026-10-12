@@ -1,15 +1,15 @@
 ---
 title: Abril
 month: 4
-species: 
+species: Ophiothrix suensonii
 common_name: 
-location: 
-photo_date: 
-# image: assets/img/calendar/february.jpg
+location: Bocas del Toro (Panamá)
+photo_date: Abril, 2026
+image: assets/img/calendar/april.jpg
+description: Abril auténtico
 ---
 
-{% comment %}
-Write about the species here: what it is, where you found it, what makes it interesting.
-     You can add more photos the same way as in the blog posts, e.g.
-     {% include figure.liquid path="assets/img/calendar/january.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
-{% endcomment %}
+# Conceptual
+Esta foto contiene una maraña de brazos espinosos. El objeto es meramente conceptual: una estrella quebradiza compuesta por los brazos de varias estrellas. Las estrellas quebradizas generalmente tienen cinco brazos. Su cuerpo es un disco y de este salen esas cinco extremidades. Mi idea era posicionar cinco brazos como si formaran parte de un individuo imaginario. Creo que la fotografía submarina puede ir más allá de documentar especies, rasgos o comportamientos. Hay oportunidad para apreciar el arte que es, también. Al igual que enero y febrero, no esperaba que gustara tanto pero fue muy bien recibida. 
+
+¡Gracias a [Panama Dive School](https://www.instagram.com/panamadiveschool/) por otro cumpleaños buceando!

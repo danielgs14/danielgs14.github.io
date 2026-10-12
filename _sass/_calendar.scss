@@ -39,8 +39,8 @@
   color: var(--global-text-color);
 }
 
-.tax-italic,
-.tax-species {
+// The species box gets its italics from sci_name.liquid, which leaves "sp." and higher ranks upright.
+.tax-italic {
   font-style: italic;
 }
 
@@ -73,4 +73,15 @@
     padding: 0.3rem 0.35rem 0.4rem;
     border-radius: 0.5rem;
   }
+}
+
+// Distribution map: keep the theme's link colour off Leaflet's zoom buttons.
+.inat-map .leaflet-bar a {
+  color: #000;
+}
+
+// Calendar index: every card picture gets the same 16:9 box; photos with another shape are cropped to fill it.
+.calendar .card-img-top {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }

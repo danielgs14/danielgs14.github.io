@@ -1,0 +1,24 @@
+{% comment %}
+  Normalises a calendar entry's `species` front matter, which can be written three ways:
+    species: Pentaceraster cumingi
+    species: [Ophiothrix suensonii, Niphates erecta]
+    species:
+      - name: Ophiothrix suensonii
+        common_name: Estrella quebradiza
+        inat_taxon_id: 128860
+      - name: Ceriantharia
+        rank: Subclase # only for subjects not identified to species; see sci_name.liquid
+  Usage: {% include species_list.liquid species=page.species %}
+  Sets `species_list` (always a list) and `species_names` (list of scientific names) for the caller,
+  since variables assigned inside an include stay available after it.
+{% endcomment %}
+{% if include.species.first %}
+  {% assign species_list = include.species %}
+{% else %}
+  {% assign species_list = include.species | default: '' | split: '|' %}
+{% endif %}
+{% assign species_names = '' | split: '' %}
+{% for sp in species_list %}
+  {% assign sp_name = sp.name | default: sp %}
+  {% assign species_names = species_names | push: sp_name %}
+{% endfor %}

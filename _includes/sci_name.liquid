@@ -1,0 +1,21 @@
+{%- comment -%}
+  Prints a scientific name with the right italics.
+  Usage: {% include sci_name.liquid name="Pachycerianthus sp." %} or, for anything above genus,
+         {% include sci_name.liquid name="Ceriantharia" rank="Subclase" %}
+  Species and genus names are italic, but qualifiers such as sp., spp., cf. and aff. stay upright.
+  Names of higher ranks (family, order, subclass...) are not italic at all.
+{%- endcomment -%}
+{%- assign sci_rank = include.rank | default: 'Especie' -%}
+{%- if sci_rank == 'Especie' or sci_rank == 'Subespecie' or sci_rank == 'Género' -%}
+  {%- assign sci_words = include.name | split: ' ' -%}
+  {%- for w in sci_words -%}
+    {%- if w == 'sp.' or w == 'spp.' or w == 'cf.' or w == 'aff.' -%}
+      {{- w -}}
+    {%- else -%}
+      <em>{{ w }}</em>
+    {%- endif -%}
+    {%- unless forloop.last -%}{{ ' ' }}{%- endunless -%}
+  {%- endfor -%}
+{%- else -%}
+  {{- include.name -}}
+{%- endif -%}

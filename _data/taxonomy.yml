@@ -1,10 +1,114 @@
-# Taxonomic ranks for the calendar species, keyed by the exact `species` value in each _calendar/ file.
+# Taxonomic ranks for the calendar species, keyed by the exact species name used in each _calendar/ file.
 # Source: WoRMS (https://www.marinespecies.org).
 
-"Sepioteuthis sepioidea":
+"Pentaceraster cumingi":
   - { rango: Reino, nombre: Animalia }
-  - { rango: Filo, nombre: Mollusca }
-  - { rango: Clase, nombre: Cephalopoda }
-  - { rango: Orden, nombre: Myopsida }
-  - { rango: Familia, nombre: Loliginidae }
-  - { rango: Género, nombre: Sepioteuthis }
+  - { rango: Filo, nombre: Echinodermata }
+  - { rango: Clase, nombre: Asteroidea }
+  - { rango: Orden, nombre: Valvatida }
+  - { rango: Familia, nombre: Oreastridae }
+  - { rango: Género, nombre: Pentaceraster }
+
+"Ophiothrix suensonii":
+  - { rango: Reino, nombre: Animalia }
+  - { rango: Filo, nombre: Echinodermata }
+  - { rango: Clase, nombre: Ophiuroidea }
+  - { rango: Orden, nombre: Amphilepidida }
+  - { rango: Familia, nombre: Ophiotrichidae }
+  - { rango: Género, nombre: Ophiothrix }
+
+"Niphates erecta":
+  - { rango: Reino, nombre: Animalia }
+  - { rango: Filo, nombre: Porifera }
+  - { rango: Clase, nombre: Demospongiae }
+  - { rango: Orden, nombre: Haplosclerida }
+  - { rango: Familia, nombre: Niphatidae }
+  - { rango: Género, nombre: Niphates }
+
+"Iotrochota birotulata":
+  - { rango: Reino, nombre: Animalia }
+  - { rango: Filo, nombre: Porifera }
+  - { rango: Clase, nombre: Demospongiae }
+  - { rango: Orden, nombre: Poecilosclerida }
+  - { rango: Familia, nombre: Iotrochotidae }
+  - { rango: Género, nombre: Iotrochota }
+
+"Chelonia mydas":
+  - { rango: Reino, nombre: Animalia }
+  - { rango: Filo, nombre: Chordata }
+  - { rango: Clase, nombre: Reptilia }
+  - { rango: Orden, nombre: Testudines }
+  - { rango: Familia, nombre: Cheloniidae }
+  - { rango: Género, nombre: Chelonia }
+
+"Mithrodia bradleyi":
+  - { rango: Reino, nombre: Animalia }
+  - { rango: Filo, nombre: Echinodermata }
+  - { rango: Clase, nombre: Asteroidea }
+  - { rango: Orden, nombre: Valvatida }
+  - { rango: Familia, nombre: Mithrodiidae }
+  - { rango: Género, nombre: Mithrodia }
+
+"Gymnothorax dovii":
+  - { rango: Reino, nombre: Animalia }
+  - { rango: Filo, nombre: Chordata }
+  - { rango: Clase, nombre: Teleostei }
+  - { rango: Orden, nombre: Anguiliformes }
+  - { rango: Familia, nombre: Muraenidae }
+  - { rango: Género, nombre: Gymnothorax }
+
+"Holacanthus passer":
+  - { rango: Reino, nombre: Animalia }
+  - { rango: Filo, nombre: Chordata }
+  - { rango: Clase, nombre: Teleostei }
+  - { rango: Orden, nombre: Acanthuriformes }
+  - { rango: Familia, nombre: Pomacanthidae }
+  - { rango: Género, nombre: Holacanthus }
+
+"Pachycerianthus sp.":
+  - { rango: Reino, nombre: Animalia }
+  - { rango: Filo, nombre: Cnidaria }
+  - { rango: Clase, nombre: Hexacorallia }
+  - { rango: Orden, nombre: Ceriantharia }
+  - { rango: Familia, nombre: Cerianthidae }
+  - { rango: Género, nombre: Pachycerianthus }
+
+"Acanthemblemaria exilispinus":
+  - { rango: Reino, nombre: Animalia }
+  - { rango: Filo, nombre: Chordata }
+  - { rango: Clase, nombre: Teleostei }
+  - { rango: Orden, nombre: Blenniiformes }
+  - { rango: Familia, nombre: Chaenopsidae }
+  - { rango: Género, nombre: Acanthemblemaria }
+
+"Oxycirrhites typus":
+  - { rango: Reino, nombre: Animalia }
+  - { rango: Filo, nombre: Chordata }
+  - { rango: Clase, nombre: Teleostei }
+  - { rango: Orden, nombre: Centrarchiformes }
+  - { rango: Familia, nombre: Cirrhitidae }
+  - { rango: Género, nombre: Oxycirrhites }
+
+"Acropora prolifera":
+  - { rango: Reino, nombre: Animalia }
+  - { rango: Filo, nombre: Cnidaria }
+  - { rango: Clase, nombre: Hexacorallia }
+  - { rango: Orden, nombre: Scleractinia }
+  - { rango: Familia, nombre: Acroporidae }
+  - { rango: Género, nombre: Acropora }
+
+"Acanthostracion quadricornis":
+  - { rango: Reino, nombre: Animalia }
+  - { rango: Filo, nombre: Chordata }
+  - { rango: Clase, nombre: Teleostei }
+  - { rango: Orden, nombre: Tetraodontiformes }
+  - { rango: Familia, nombre: Ostraciidae }
+  - { rango: Género, nombre: Acanthostracion }
+
+"Trizopagurus magnificus":
+  - { rango: Reino, nombre: Animalia }
+  - { rango: Filo, nombre: Arthropoda }
+  - { rango: Clase, nombre: Malacostraca }
+  - { rango: Orden, nombre: Decapoda }
+  - { rango: Familia, nombre: Diogenidae }
+  - { rango: Género, nombre: Trizopagurus }

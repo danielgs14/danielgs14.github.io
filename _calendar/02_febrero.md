@@ -1,15 +1,18 @@
 ---
 title: Febrero
 month: 2
-species: 
+species:
+  - name: Ophiothrix suensonii
+  - name: Niphates erecta
+  - name: Iotrochota birotulata
 common_name: 
-location: 
-photo_date: 
-# image: assets/img/calendar/february.jpg
+location: Bocas del Toro (Panamá)
+photo_date: Abril, 2026
+image: assets/img/calendar/february.jpg
+description: Febrero fantástico
 ---
 
-{% comment %}
-Write about the species here: what it is, where you found it, what makes it interesting.
-     You can add more photos the same way as in the blog posts, e.g.
-     {% include figure.liquid path="assets/img/calendar/january.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
-{% endcomment %}
+# Parejas
+Esta foto la tomé en Bocas del Toro. Aprovecho mi cumpleaños para sacar vacaciones e irme al Caribe, primero visitando a un querido amigo y su esposa en Cahuita y luego saliendo a Panamá. En uno de los tantos buceos, encontré estas esponjas erguidas como pilares y con estrellas quebradizas (también conocidos como ofiuroideos). Al principio, la tomé como una foto conceptualmente linda pero no pensé mucho más. Quizás por mi daltonismo no aprecio los colores pero es de las favoritas para la gente. Se la puse a este mes porque cae San Valentín y me recordó a una pareja (no gente en específico, solo algo tipo "mirá, somos"). También me recordó a Patricio y a Bob Esponja pero no estaba seguro por los colores, así que hasta que la edité, pude confirmar que quizás sí podrían serlo. 
+
+¡Gracias a [Panama Dive School](https://www.instagram.com/panamadiveschool/) por otro cumpleaños buceando!

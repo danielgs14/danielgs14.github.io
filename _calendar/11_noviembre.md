@@ -1,15 +1,15 @@
 ---
 title: Noviembre
 month: 11
-species: 
-common_name: 
-location: 
-photo_date: 
-# image: assets/img/calendar/february.jpg
+species: Acanthostracion quadricornis
+location: Bocas del Toro (Panamá)
+photo_date: Abril, 2026
+image: assets/img/calendar/november.jpg
+description: Noviembre natural
 ---
 
-{% comment %}
-Write about the species here: what it is, where you found it, what makes it interesting.
-     You can add more photos the same way as in the blog posts, e.g.
-     {% include figure.liquid path="assets/img/calendar/january.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
-{% endcomment %}
+# Nocturno
+
+Este fue un buceo nocturno en Bocas. Entiendo que alguna gente sienta temor por bucear de noche pero es una gran experiencia. Los comportamientos y los colores pueden cambiar. En el caso de este amigo, no vi mucha diferencia entre día y noche, pero me gustó mucho el retrato. Las texturas, los colores contrastantes, el ojo y las sombras. Elementos que la posicionan dentro de mis fotos favoritas. Esta es la única foto que he imprimido; debido a que uso una Olympus TG-6, no pude sacar un tamaño muy grande pero la tengo colgada en mi cuarto como recuerdo. 
+
+¡Gracias a [Panama Dive School](https://www.instagram.com/panamadiveschool/) por otro cumpleaños buceando!

@@ -2,6 +2,8 @@
   Nested frames showing a species' taxonomic ranks, outermost (kingdom) to innermost (species).
   Usage: assign the ranks from _data/taxonomy.yml first (bracket lookups aren't allowed inside include tags),
   then include this file with ranks=that_variable, species=page.species and common_name=page.common_name.
+  For a subject not identified to species, pass rank= with the rank its name stands for (e.g. "Subclase");
+  the innermost box is then labelled with that rank instead of "Especie".
 {% endcomment %}
 {% if include.ranks %}
   <div class="tax-frames" aria-label="Clasificación taxonómica">
@@ -14,8 +16,8 @@
         </div>
     {% endfor %}
     <div class="tax-core">
-      <span class="tax-rank">Especie</span>
-      <span class="tax-species">{{ include.species }}</span>
+      <span class="tax-rank">{{ include.rank | default: 'Especie' }}</span>
+      <span class="tax-species">{% include sci_name.liquid name=include.species rank=include.rank %}</span>
       {% if include.common_name %}<span class="tax-common">{{ include.common_name }}</span>{% endif %}
     </div>
     {% for r in include.ranks %}

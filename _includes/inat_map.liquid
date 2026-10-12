@@ -1,0 +1,96 @@
+{% comment %}
+  Distribution map built from iNaturalist observations (Leaflet, one dot per research-grade observation).
+  Usage: {% include inat_map.liquid species=page.species %}
+  The taxon is looked up on iNaturalist by its scientific name. If the lookup picks the wrong taxon,
+  pass the number from its iNaturalist URL instead: {% include inat_map.liquid taxon_id=49440 %}
+{% endcomment %}
+{% if include.taxon_id or include.species %}
+  {% comment %} "Pachycerianthus sp." is looked up on iNaturalist as "Pachycerianthus". {% endcomment %}
+  {% assign inat_query = include.species | remove: ' spp.' | remove: ' sp.' | remove: ' cf.' | remove: ' aff.' %}
+  {% comment %}
+    Pages with `map: true` already load Leaflet in head.liquid and scripts/leaflet.liquid.
+    `inat_map_assets` keeps Leaflet and the script below from being repeated when a page has several maps.
+  {% endcomment %}
+  {% unless page.map or inat_map_assets %}
+    <link
+      rel="stylesheet"
+      href="{{ site.third_party_libraries.leaflet.url.css }}"
+      integrity="{{ site.third_party_libraries.leaflet.integrity.css }}"
+      crossorigin="anonymous"
+    >
+    <script
+      src="{{ site.third_party_libraries.leaflet.url.js }}"
+      integrity="{{ site.third_party_libraries.leaflet.integrity.js }}"
+      crossorigin="anonymous"
+    ></script>
+  {% endunless %}
+
+  <div class="inat-map my-3">
+    <div class="map rounded z-depth-1" data-taxon-id="{{ include.taxon_id }}" data-species="{{ inat_query | escape }}"></div>
+    <div class="caption">
+      Observaciones registradas en
+      {% if include.taxon_id %}
+        <a href="https://www.inaturalist.org/observations?taxon_id={{ include.taxon_id }}" target="_blank" rel="noopener">iNaturalist</a>.
+      {% else %}
+        <a href="https://www.inaturalist.org/observations?taxon_name={{ inat_query | url_encode }}" target="_blank" rel="noopener">iNaturalist</a>.
+      {% endif %}
+    </div>
+  </div>
+
+  {% unless inat_map_assets %}
+  <script>
+    window.addEventListener('load', () => {
+      const api = 'https://api.inaturalist.org/v1';
+      document.querySelectorAll('.inat-map .map:not([data-loaded])').forEach(async (elem) => {
+        elem.dataset.loaded = 'true';
+        const map = L.map(elem, { worldCopyJump: true, preferCanvas: true }).setView([0, 0], 1);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        }).addTo(map);
+
+        try {
+          let taxonId = elem.dataset.taxonId;
+          if (!taxonId) {
+            const species = elem.dataset.species;
+            const taxa = await (await fetch(`${api}/taxa?q=${encodeURIComponent(species)}&per_page=5`)).json();
+            const match = taxa.results.find((t) => t.name.toLowerCase() === species.toLowerCase()) || taxa.results[0];
+            if (!match) throw new Error(`iNaturalist has no taxon named "${species}"`);
+            taxonId = match.id;
+          }
+
+          /* one dot per research-grade observation, newest first, up to maxPages * 200 */
+          const maxPages = 10;
+          const points = [];
+          map.attributionControl.addAttribution('Observaciones &copy; <a href="https://www.inaturalist.org">iNaturalist</a>');
+          for (let page = 1; page <= maxPages; page++) {
+            const url = `https://api.inaturalist.org/v2/observations?taxon_id=${taxonId}&quality_grade=research&per_page=200&page=${page}&order_by=id&order=desc&fields=(geojson:!t)`;
+            const obs = await (await fetch(url)).json();
+            obs.results.forEach((o) => {
+              if (!o.geojson) return;
+              const latlng = [o.geojson.coordinates[1], o.geojson.coordinates[0]];
+              points.push(latlng);
+              L.circleMarker(latlng, {
+                radius: 4.5,
+                color: '#eaddcd',
+                weight: 1.5,
+                opacity: 1,
+                fillColor: '#041b29',
+                fillOpacity: 1,
+                interactive: false,
+              }).addTo(map);
+            });
+            /* zoom to the area that actually has observations */
+            if (page === 1 && points.length) map.fitBounds(points, { padding: [25, 25], maxZoom: 8 });
+            if (page * 200 >= obs.total_results) break;
+          }
+          if (points.length) map.fitBounds(points, { padding: [25, 25], maxZoom: 8 });
+        } catch (error) {
+          console.error('iNaturalist map:', error);
+        }
+      });
+    });
+  </script>
+  {% endunless %}
+  {% assign inat_map_assets = true %}
+{% endif %}

@@ -12,6 +12,8 @@ layout: default
 {% assign next_idx = idx | plus: 1 | modulo: months.size %}
 {% assign prev_month = months[prev_idx] %}
 {% assign next_month = months[next_idx] %}
+{% include species_list.liquid species=page.species %}
+{% assign species_joined = species_names | join: ', ' %}
 
 <div class="post">
   <header class="post-header">
@@ -19,10 +21,19 @@ layout: default
       <a href="{{ '/calendar/' | relative_url }}"><i class="fa-solid fa-calendar fa-sm"></i> calendar</a>
     </p>
     <h1 class="post-title">{{ page.title }}</h1>
-    {% if page.species or page.common_name %}
+    {% if species_names.size > 0 or page.common_name %}
       <p class="post-description">
-        {% if page.species %}<em>{{ page.species }}</em>{% endif %}
-        {% if page.species and page.common_name %} &middot; {% endif %}
+        {% if species_names.size > 0 %}
+          {% for sp in species_list %}
+            {% assign sp_name = sp.name | default: sp %}
+            {% assign sp_rank = sp.rank %}
+            {% if species_names.size == 1 %}
+              {% assign sp_rank = sp.rank | default: page.rank %}
+            {% endif %}
+            {% include sci_name.liquid name=sp_name rank=sp_rank %}{% unless forloop.last %}, {% endunless %}
+          {% endfor %}
+        {% endif %}
+        {% if species_names.size > 0 and page.common_name %} &middot; {% endif %}
         {% if page.common_name %}{{ page.common_name }}{% endif %}
       </p>
     {% endif %}
@@ -35,7 +46,7 @@ layout: default
           include figure.liquid
           loading="eager"
           path=page.image
-          alt=page.species
+          alt=species_joined
           class="img-fluid rounded z-depth-1"
           zoomable=true
         %}
@@ -51,9 +62,6 @@ layout: default
     </p>
   {% endif %}
 
-  {% assign tax_ranks = site.data.taxonomy[page.species] %}
-  {% include taxonomy_frames.liquid ranks=tax_ranks species=page.species common_name=page.common_name %}
-
   <article>
     {% assign body = content | strip_html | strip %}
     {% if body == "" %}
@@ -62,6 +70,45 @@ layout: default
       {{ content }}
     {% endif %}
   </article>
+
+  {% if species_names.size > 0 %}
+    <h2>Clasificación taxonómica</h2>
+    {% comment %} One set of frames per species; side by side on wide screens when there are several. {% endcomment %}
+    <div class="row">
+      {% for sp in species_list %}
+        {% assign sp_name = sp.name | default: sp %}
+        {% assign sp_common = sp.common_name %}
+        {% assign sp_rank = sp.rank %}
+        {% if species_names.size == 1 %}
+          {% assign sp_common = sp.common_name | default: page.common_name %}
+          {% assign sp_rank = sp.rank | default: page.rank %}
+        {% endif %}
+        {% assign tax_ranks = site.data.taxonomy[sp_name] %}
+        <div class="col-12{% if species_names.size > 1 %} col-lg-6{% endif %}">
+          {% include taxonomy_frames.liquid ranks=tax_ranks species=sp_name rank=sp_rank common_name=sp_common %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if species_names.size > 0 %}
+    <h2>Distribución</h2>
+    <div class="row">
+      {% for sp in species_list %}
+        {% assign sp_name = sp.name | default: sp %}
+        {% assign sp_taxon_id = sp.inat_taxon_id %}
+        {% if species_names.size == 1 %}
+          {% assign sp_taxon_id = sp.inat_taxon_id | default: page.inat_taxon_id %}
+        {% endif %}
+        <div class="col-12 col-lg">
+          {% if species_names.size > 1 %}
+            <h3 class="h5 mt-2">{% include sci_name.liquid name=sp_name rank=sp.rank %}</h3>
+          {% endif %}
+          {% include inat_map.liquid species=sp_name taxon_id=sp_taxon_id %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
 
   {% if months.size > 1 %}
     <hr>
