@@ -8,6 +8,8 @@ photo_date: Setiembre, 2025
 image: assets/img/calendar/january.jpg
 description: Enero estelar
 ---
+## Conocida como:
+- Estrella de mar cojín panámica. 
 
 ## Enero estelar
 
